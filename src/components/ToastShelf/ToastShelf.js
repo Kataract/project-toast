@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useContext } from "react";
 
 import Toast from '../Toast';
+import { ToastContext } from "../ToastProvider";
 import styles from './ToastShelf.module.css';
 
-function ToastShelf({ toastList, setToastList }) {
+function ToastShelf() {
+  const { toastList, setToastList } = useContext(ToastContext);
+
   function handleDismiss(id) {
     const nextToasts = toastList.filter((item) => {
       return item.id !== id;

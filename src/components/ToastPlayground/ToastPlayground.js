@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 
 import Button from '../Button';
+import { ToastContext } from "../ToastProvider";
 import ToastShelf from "../ToastShelf";
 import TypeSelector from "../TypeSelector";
 
@@ -11,15 +12,17 @@ const VARIANT_OPTIONS = ['notice', 'warning', 'success', 'error'];
 function ToastPlayground() {
   const [selectedRadio, setSelectedRadio] = useState(null);
   const [message, setMessage] = useState("");
-  const [toastList, setToastList] = useState([]);
+  const { toastList, setToastList } = useContext(ToastContext);
+
   return (
+
     <div className={styles.wrapper}>
       <header>
         <img alt="Cute toast mascot" src="/toast.png" />
         <h1>Toast Playground</h1>
       </header>
 
-      <ToastShelf toastList={toastList} setToastList={setToastList} />
+      <ToastShelf />
 
       <form
         className={styles.controlsWrapper}
