@@ -3,15 +3,29 @@ import React from 'react';
 import Toast from '../Toast';
 import styles from './ToastShelf.module.css';
 
-function ToastShelf() {
+function ToastShelf({ toastList, setToastList }) {
+  function handleDismiss(id) {
+    const nextToasts = toastList.filter((item) => {
+      return item.id !== id;
+    });
+
+    setToastList(nextToasts);
+  }
   return (
     <ol className={styles.wrapper}>
-      <li className={styles.toastWrapper}>
-        <Toast variant="notice">Example notice toast</Toast>
-      </li>
-      <li className={styles.toastWrapper}>
-        <Toast variant="error">Example error toast</Toast>
-      </li>
+      {toastList.map((item) => {
+        return (
+          <li key={item.id} className={styles.toastWrapper}>
+            <Toast
+              variant={item.type}
+              id={item.id}
+              handleDismiss={handleDismiss}
+            >
+              {item.message}
+            </Toast>
+          </li>
+        );
+      })}
     </ol>
   );
 }

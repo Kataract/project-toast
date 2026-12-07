@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 import Button from '../Button';
-import Toast from "../Toast";
+import ToastShelf from "../ToastShelf";
 import TypeSelector from "../TypeSelector";
 
 import styles from './ToastPlayground.module.css';
@@ -11,7 +11,7 @@ const VARIANT_OPTIONS = ['notice', 'warning', 'success', 'error'];
 function ToastPlayground() {
   const [selectedRadio, setSelectedRadio] = useState(null);
   const [message, setMessage] = useState("");
-  const [showToast, setShowToast] = useState(false);
+  const [toastList, setToastList] = useState([]);
   return (
     <div className={styles.wrapper}>
       <header>
@@ -19,16 +19,22 @@ function ToastPlayground() {
         <h1>Toast Playground</h1>
       </header>
 
-      {showToast && (
-        <Toast
-          type={selectedRadio}
-          message={message}
-          setShowToast={setShowToast}
-        />
-      )}
+      <ToastShelf toastList={toastList} setToastList={setToastList} />
 
-      <div
+      <form
         className={styles.controlsWrapper}
+        onSubmit={(event) => {
+          event.preventDefault();
+          const nextToasts = [...toastList];
+          nextToasts.push({
+            message: message,
+            type: selectedRadio,
+            id: crypto.randomUUID(),
+          });
+          setToastList(nextToasts);
+          setMessage("");
+          // choosing to not unset radio cause that feels weird
+        }}
       >
         <div className={styles.row}>
           <label
@@ -68,10 +74,10 @@ function ToastPlayground() {
           <div
             className={`${styles.inputWrapper} ${styles.radioWrapper}`}
           >
-            <Button onClick={() => setShowToast(true)}>Pop Toast!</Button>
+            <Button>Pop Toast!</Button>
           </div>
         </div>
-      </div>
+      </form>
     </div>
   );
 }
