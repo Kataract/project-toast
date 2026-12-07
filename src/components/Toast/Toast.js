@@ -26,10 +26,15 @@ function Toast({ children, id, variant, handleDismiss }) {
       <div className={styles.iconContainer}>
         <Tag size={24} />
       </div>
-      <p className={styles.content}>{children}</p>
+      <p className={styles.content}>
+        <VisuallyHidden>{variant} -</VisuallyHidden>
+        {children}
+      </p>
       <button className={styles.closeButton} onClick={() => handleDismiss(id)}
       >
-        <X size={24} />
+        <span aria-hidden="true">
+          <X size={24} />
+        </span>
         <VisuallyHidden>Dismiss message</VisuallyHidden>
       </button>
     </div>

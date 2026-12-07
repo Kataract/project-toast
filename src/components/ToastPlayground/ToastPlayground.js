@@ -22,6 +22,7 @@ function ToastPlayground() {
         <h1>Toast Playground</h1>
       </header>
 
+      <main>
       <ToastShelf />
 
       <form
@@ -53,24 +54,14 @@ function ToastPlayground() {
               className={styles.messageInput}
               onChange={(event) => setMessage(event.target.value)}
               value={message}
-            />
+              />
+            </div>
           </div>
-        </div>
-
-        <div className={styles.row}>
-          <div className={styles.label}>Variant</div>
-          <div
-            className={`${styles.inputWrapper} ${styles.radioWrapper}`}
-          >
-            <TypeSelector
-              options={VARIANT_OPTIONS}
-              selectedRadio={selectedRadio}
-              setSelectedRadio={setSelectedRadio}
-            />
-
-            {/* TODO Other Variant radio buttons here */}
-          </div>
-        </div>
+          <TypeSelector
+            options={VARIANT_OPTIONS}
+            selectedRadio={selectedRadio}
+            setSelectedRadio={setSelectedRadio}
+          />
 
         <div className={styles.row}>
           <div className={styles.label} />
@@ -78,9 +69,10 @@ function ToastPlayground() {
             className={`${styles.inputWrapper} ${styles.radioWrapper}`}
           >
             <Button>Pop Toast!</Button>
-          </div>
+            </div>
         </div>
-      </form>
+        </form>
+      </main>
     </div>
   );
 }

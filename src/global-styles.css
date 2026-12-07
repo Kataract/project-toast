@@ -96,3 +96,14 @@ body {
     hsl(240deg 40% 5%)
   );
 }
+
+/* Mild reset styles on fieldset/legend */
+fieldset {
+    border: none;
+    position: relative;
+}
+
+legend {
+    /* The one time it's legal to do this */
+    display: contents;
+}
