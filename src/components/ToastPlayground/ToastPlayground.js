@@ -1,12 +1,15 @@
-import React from 'react';
+import React, { useState } from "react";
 
 import Button from '../Button';
+import TypeSelector from "../TypeSelector";
 
 import styles from './ToastPlayground.module.css';
 
 const VARIANT_OPTIONS = ['notice', 'warning', 'success', 'error'];
 
 function ToastPlayground() {
+  const [selectedRadio, setSelectedRadio] = useState(null);
+  const [message, setMessage] = useState("");
   return (
     <div className={styles.wrapper}>
       <header>
@@ -14,12 +17,19 @@ function ToastPlayground() {
         <h1>Toast Playground</h1>
       </header>
 
-      <div className={styles.controlsWrapper}>
+      <form
+        className={styles.controlsWrapper}
+        onSubmit={(event) => {
+          event.preventDefault();
+        }}
+      >
         <div className={styles.row}>
           <label
             htmlFor="message"
             className={styles.label}
             style={{ alignSelf: 'baseline' }}
+            onChange={(event) => setMessage(event.target.value)}
+            value={message}
           >
             Message
           </label>
@@ -33,15 +43,11 @@ function ToastPlayground() {
           <div
             className={`${styles.inputWrapper} ${styles.radioWrapper}`}
           >
-            <label htmlFor="variant-notice">
-              <input
-                id="variant-notice"
-                type="radio"
-                name="variant"
-                value="notice"
-              />
-              notice
-            </label>
+            <TypeSelector
+              options={VARIANT_OPTIONS}
+              selectedRadio={selectedRadio}
+              setSelectedRadio={setSelectedRadio}
+            />
 
             {/* TODO Other Variant radio buttons here */}
           </div>
@@ -55,7 +61,7 @@ function ToastPlayground() {
             <Button>Pop Toast!</Button>
           </div>
         </div>
-      </div>
+      </form>
     </div>
   );
 }
