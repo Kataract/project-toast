@@ -1,17 +1,17 @@
-import React, { useContext, useEffect } from "react";
+import React, { useCallback, useContext, useEffect } from "react";
 
 import Toast from '../Toast';
 import { ToastContext } from "../ToastProvider";
 import styles from './ToastShelf.module.css';
 
 function ToastShelf() {
-  const { toastList, setToastList } = useContext(ToastContext);
+  const { toastList, setToastList, useEscapeKey } = useContext(ToastContext);
 
-  function dismissAll(event) {
-    if (event.code === "Escape") {
-      setToastList([]);
-    }
-  }
+  const handleEscape = useCallback(() => {
+    setToastList([]);
+  }, [setToastList]);
+
+  useEscapeKey(handleEscape);
 
   function handleDismiss(id) {
     const nextToasts = toastList.filter((item) => {
@@ -20,14 +20,6 @@ function ToastShelf() {
 
     setToastList(nextToasts);
   }
-
-  useEffect((event) => {
-    window.addEventListener("keydown", dismissAll);
-
-    return () => {
-      window.removeEventListener("keydown", dismissAll);
-    };
-  });
 
   return (
     <div role="region" aria-live="polite" aria-label="Notification">
